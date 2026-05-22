@@ -5,13 +5,14 @@ const cors = require('cors');
 const authRoutes = require('./routes/auth');
 const bookingRoutes = require('./routes/booking');
 const adminRoutes = require('./routes/admin');
+const agendaRoutes = require('./routes/agenda');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middlewares
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000'],
+  origin: ['http://localhost:5173', 'http://localhost:3000', 'https://dashboardconsorcio.up.railway.app'],
   credentials: true,
 }));
 app.use(express.json());
@@ -20,6 +21,7 @@ app.use(express.json());
 app.use('/auth', authRoutes);
 app.use('/api/booking', bookingRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/agenda', agendaRoutes);
 
 // Rota raiz
 app.get('/', (req, res) => {
